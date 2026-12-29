@@ -17,7 +17,7 @@ import { notFoundHandler, errorHandler } from "./middleware/errorHandler.js";
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:3000")
+const allowedOrigins = (process.env.MONGO_URI)
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -71,7 +71,7 @@ async function startServer() {
   try {
     await connectDB();
     app.listen(PORT, () => {
-      console.log(`[backend] API server listening on http://localhost:${PORT}`);
+      console.log(process.env.MONGO_URI);
     });
   } catch (err) {
     console.error("[backend] Failed to start server:", err.message);
