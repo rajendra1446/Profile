@@ -117,5 +117,16 @@ export interface AdminStats {
   skillCategories: number;
   unreadMessages: number;
   totalMessages: number;
+  totalVisits?: number;
+}
+
+export interface VisitLog {
+  _id: string;
+  path: string;
+  referrer: string;
+  device: string;
+  browser: string;
+  emailSent: boolean;
+  createdAt: string;
 }
 

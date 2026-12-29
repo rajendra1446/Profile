@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { z } from "zod";
 import { Message } from "../models/Message.js";
+import { sendContactNotification } from "../services/mailer.js";
 
 const createMessageSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100),
@@ -27,6 +28,14 @@ export async function createMessage(req, res, next) {
       ...parsed,
       subject: parsed.subject || "Portfolio Inquiry",
       ipHash,
+    });
+
+    // Fire-and-forget email alert so the form response stays fast
+    void sendContactNotification({
+      name: saved.name,
+      email: saved.email,
+      subject: saved.subject,
+      message: saved.message,
     });
 
     return res.status(201).json({

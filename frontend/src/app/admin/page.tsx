@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   Briefcase,
   CheckCircle2,
+  Eye,
   FolderGit2,
   GraduationCap,
   LogOut,
@@ -31,6 +32,7 @@ import {
   fetchAdminProjects,
   fetchAdminSkills,
   fetchAdminStats,
+  fetchAdminVisits,
   updateAdminProfile,
   updateAdminProject,
   updateMessageStatus,
@@ -48,11 +50,12 @@ import type {
   Profile,
   Project,
   SkillCategory,
+  VisitLog,
 } from "@/lib/types";
 
 const TOKEN_STORAGE_KEY = "rajendra_portfolio_admin_jwt";
 
-type AdminTab = "messages" | "projects" | "experience" | "education" | "skills" | "profile";
+type AdminTab = "messages" | "visits" | "profile" | "experience" | "projects" | "skills" | "education";
 
 export default function AdminPage() {
   const [token, setToken] = useState<string | null>(null);
@@ -68,6 +71,7 @@ export default function AdminPage() {
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [educations, setEducations] = useState<Education[]>([]);
   const [skills, setSkills] = useState<SkillCategory[]>([]);
+  const [visits, setVisits] = useState<VisitLog[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
@@ -99,7 +103,7 @@ export default function AdminPage() {
     setLoading(true);
     if (flash !== undefined) setNotice(flash);
     try {
-      const [statsRes, msgRes, projRes, expRes, eduRes, skillRes, profRes] =
+      const [statsRes, msgRes, projRes, expRes, eduRes, skillRes, profRes, visitRes] =
         await Promise.all([
           fetchAdminStats(activeToken),
           fetchAdminMessages(activeToken),
@@ -108,6 +112,7 @@ export default function AdminPage() {
           fetchAdminEducation(activeToken),
           fetchAdminSkills(activeToken),
           fetchAdminProfile(activeToken),
+          fetchAdminVisits(activeToken),
         ]);
       setStats(statsRes.data);
       setMessages(msgRes.data);
@@ -116,6 +121,7 @@ export default function AdminPage() {
       setEducations(eduRes.data);
       setSkills(skillRes.data);
       setProfile(profRes.data);
+      setVisits(visitRes.data);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Failed to load admin data.";
       if (msg.toLowerCase().includes("token") || msg.toLowerCase().includes("authentication")) {
@@ -354,6 +360,7 @@ export default function AdminPage() {
 
   const tabs: Array<{ id: AdminTab; label: string; count?: number; icon: typeof Mail }> = [
     { id: "messages", label: "Messages", count: messages.length, icon: Mail },
+    { id: "visits", label: "Visits", count: stats?.totalVisits ?? visits.length, icon: Eye },
     { id: "profile", label: "Profile & About", icon: UserCheck },
     { id: "experience", label: "Experience", count: experiences.length, icon: Briefcase },
     { id: "projects", label: "Projects", count: projects.length, icon: FolderGit2 },
@@ -442,8 +449,8 @@ export default function AdminPage() {
               <p className="mt-1 text-2xl font-semibold">{stats.educations}</p>
             </div>
             <div className="col-span-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:col-span-1">
-              <p className="font-mono text-[10px] uppercase text-[var(--text-muted)]">Skill Groups</p>
-              <p className="mt-1 text-2xl font-semibold">{stats.skillCategories}</p>
+              <p className="font-mono text-[10px] uppercase text-[var(--text-muted)]">Visits</p>
+              <p className="mt-1 text-2xl font-semibold">{stats.totalVisits ?? 0}</p>
             </div>
           </div>
         )}
@@ -526,6 +533,51 @@ export default function AdminPage() {
                   </p>
                 </article>
               ))
+            )}
+          </div>
+        )}
+
+        {/* Visits */}
+        {tab === "visits" && (
+          <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+            {visits.length === 0 ? (
+              <p className="p-10 text-center text-sm text-[var(--text-muted)]">
+                No visits recorded yet. When someone opens your portfolio, their visit is logged
+                here and an email alert is sent once SMTP is configured in Backend/.env.
+              </p>
+            ) : (
+              <table className="w-full min-w-[600px] text-left text-xs">
+                <thead className="border-b border-[var(--border)] bg-[var(--surface-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <tr>
+                    <th className="px-4 py-3">Time</th>
+                    <th className="px-4 py-3">Page</th>
+                    <th className="px-4 py-3">Referrer</th>
+                    <th className="px-4 py-3">Device</th>
+                    <th className="px-4 py-3">Email Alert</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)]">
+                  {visits.map((v) => (
+                    <tr key={v._id}>
+                      <td className="px-4 py-3 text-[var(--text-secondary)]">
+                        {new Date(v.createdAt).toLocaleString()}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-[var(--text)]">{v.path}</td>
+                      <td className="max-w-[200px] truncate px-4 py-3 text-[var(--text-secondary)]">
+                        {v.referrer}
+                      </td>
+                      <td className="px-4 py-3 text-[var(--text)]">
+                        {v.device} · {v.browser}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="rounded-full border border-[var(--border-strong)] px-2 py-0.5 font-mono text-[10px]">
+                          {v.emailSent ? "Sent" : "Logged"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             )}
           </div>
         )}

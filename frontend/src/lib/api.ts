@@ -8,6 +8,7 @@ import type {
   Profile,
   Project,
   SkillCategory,
+  VisitLog,
 } from "./types";
 
 export const API_BASE_URL =
@@ -295,6 +296,13 @@ export async function updateAdminSkill(
 export async function deleteAdminSkill(token: string, id: string) {
   return requestJson<{ id: string }>(`/skills/${id}`, {
     method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+// --- Visits Log (Admin) ---
+export async function fetchAdminVisits(token: string) {
+  return requestJson<VisitLog[]>("/visits", {
     headers: { Authorization: `Bearer ${token}` },
   });
 }

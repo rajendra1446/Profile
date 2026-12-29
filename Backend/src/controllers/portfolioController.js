@@ -5,6 +5,7 @@ import { Experience } from "../models/Experience.js";
 import { Education } from "../models/Education.js";
 import { Skill } from "../models/Skill.js";
 import { Message } from "../models/Message.js";
+import { Visit } from "../models/Visit.js";
 import { getDBStatus } from "../config/db.js";
 
 const updateProfileSchema = z.object({
@@ -107,15 +108,23 @@ export async function updateProfile(req, res, next) {
 
 export async function getAdminStats(req, res, next) {
   try {
-    const [projectsCount, experiencesCount, educationsCount, skillsCount, unreadMessages, totalMessages] =
-      await Promise.all([
-        Project.countDocuments(),
-        Experience.countDocuments(),
-        Education.countDocuments(),
-        Skill.countDocuments(),
-        Message.countDocuments({ status: "unread" }),
-        Message.countDocuments(),
-      ]);
+    const [
+      projectsCount,
+      experiencesCount,
+      educationsCount,
+      skillsCount,
+      unreadMessages,
+      totalMessages,
+      totalVisits,
+    ] = await Promise.all([
+      Project.countDocuments(),
+      Experience.countDocuments(),
+      Education.countDocuments(),
+      Skill.countDocuments(),
+      Message.countDocuments({ status: "unread" }),
+      Message.countDocuments(),
+      Visit.countDocuments(),
+    ]);
 
     return res.json({
       success: true,
@@ -126,6 +135,7 @@ export async function getAdminStats(req, res, next) {
         skillCategories: skillsCount,
         unreadMessages,
         totalMessages,
+        totalVisits,
       },
     });
   } catch (err) {

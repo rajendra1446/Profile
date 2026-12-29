@@ -11,6 +11,7 @@ import educationRoutes from "./routes/educationRoutes.js";
 import skillRoutes from "./routes/skillRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import visitRoutes from "./routes/visitRoutes.js";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -61,6 +62,7 @@ app.use("/api/education", educationRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/visits", visitRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
