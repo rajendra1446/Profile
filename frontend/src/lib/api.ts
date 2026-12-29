@@ -12,7 +12,7 @@ import type {
 } from "./types";
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:5000/api";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "https://profile-5-lw8y.onrender.com/api";
 
 interface ApiEnvelope<T> {
   success: boolean;
