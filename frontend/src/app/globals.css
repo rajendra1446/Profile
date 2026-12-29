@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --surface: #111419;
+  --surface-elevated: #161a21;
+  --surface-nav: rgba(11, 13, 16, 0.9);
+  --surface-nav-top: rgba(11, 13, 16, 0.65);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f4f6;
+  --text-secondary: #a1a8b3;
+  --text-muted: #7b8391;
+  --text-strong: #d4d8df;
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --card-hover: rgba(255, 255, 255, 0.03);
+  --btn-primary-bg: #f3f4f6;
+  --btn-primary-text: #0b0d10;
+  --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.08);
+  --danger-border: rgba(248, 113, 113, 0.35);
+  --success: #34d399;
+  --accent: #d4a359;
+  --accent-strong: #e6be7d;
+  --accent-soft: rgba(212, 163, 89, 0.12);
+  --accent-border: rgba(212, 163, 89, 0.35);
+  --accent-glow: rgba(212, 163, 89, 0.16);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-elevated: #efede8;
+  --surface-nav: rgba(246, 245, 242, 0.92);
+  --surface-nav-top: rgba(246, 245, 242, 0.72);
+  --border: rgba(17, 24, 39, 0.1);
+  --border-strong: rgba(17, 24, 39, 0.2);
+  --text: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-strong: #1f2937;
+  --grid-line: rgba(17, 24, 39, 0.04);
+  --card-hover: rgba(17, 24, 39, 0.03);
+  --btn-primary-bg: #111827;
+  --btn-primary-text: #f9fafb;
+  --shadow-card: 0 18px 48px rgba(17, 24, 39, 0.1);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.06);
+  --danger-border: rgba(220, 38, 38, 0.32);
+  --success: #059669;
+  --accent: #b07a24;
+  --accent-strong: #8f6015;
+  --accent-soft: rgba(176, 122, 36, 0.1);
+  --accent-border: rgba(176, 122, 36, 0.35);
+  --accent-glow: rgba(176, 122, 36, 0.12);
+}
+
+/* Accent Theme Palettes */
+:root[data-accent="ocean"] {
+  --accent: #38bdf8;
+  --accent-strong: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.38);
+  --accent-glow: rgba(56, 189, 248, 0.16);
+}
+:root[data-theme="light"][data-accent="ocean"] {
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --accent-border: rgba(2, 132, 199, 0.35);
+  --accent-glow: rgba(2, 132, 199, 0.12);
+}
+
+:root[data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-strong: #c4b5fd;
+  --accent-soft: rgba(167, 139, 250, 0.12);
+  --accent-border: rgba(167, 139, 250, 0.38);
+  --accent-glow: rgba(167, 139, 250, 0.16);
+}
+:root[data-theme="light"][data-accent="violet"] {
+  --accent: #6d28d9;
+  --accent-strong: #5b21b6;
+  --accent-soft: rgba(109, 40, 217, 0.09);
+  --accent-border: rgba(109, 40, 217, 0.32);
+  --accent-glow: rgba(109, 40, 217, 0.1);
+}
+
+:root[data-accent="rose"] {
+  --accent: #fb7185;
+  --accent-strong: #fda4af;
+  --accent-soft: rgba(251, 113, 133, 0.12);
+  --accent-border: rgba(251, 113, 133, 0.38);
+  --accent-glow: rgba(251, 113, 133, 0.16);
+}
+:root[data-theme="light"][data-accent="rose"] {
+  --accent: #be123c;
+  --accent-strong: #9f1239;
+  --accent-soft: rgba(190, 18, 60, 0.09);
+  --accent-border: rgba(190, 18, 60, 0.32);
+  --accent-glow: rgba(190, 18, 60, 0.1);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Subtle architectural grid backdrop */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hero-glow {
+  background: radial-gradient(ellipse 60% 50% at 50% -10%, var(--accent-glow), transparent);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible form validation after interaction (:user-invalid / :user-valid) */
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-error {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--danger);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: block;
+}
+
+.field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--accent-border);
+}
+
+/* Custom cursor dot & ring (desktop fine-pointer only) */
+@media (pointer: fine) and (hover: hover) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  border-radius: 9999px;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  background-color: var(--accent);
+  transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border: 1.5px solid var(--accent);
+  opacity: 0.55;
+  transition:
+    width 0.22s ease,
+    height 0.22s ease,
+    margin 0.22s ease,
+    opacity 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.cursor-ring.is-hovering {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  opacity: 0.9;
+  background-color: var(--accent-soft);
+}
+
+/* Native modal <dialog> scroll containment & backdrop */
+dialog.case-study-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: min(88dvh, 840px);
+  width: min(94vw, 760px);
+  border-radius: 1.25rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 0;
+  box-shadow: var(--shadow-card);
+}
+
+dialog.case-study-dialog::backdrop {
+  background-color: rgba(5, 7, 10, 0.72);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-study-dialog[open] {
+    animation: dialog-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes section-reveal {
+      from {
+        opacity: 0.25;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: section-reveal auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* Print stylesheet for /resume route */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    color-scheme: light !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
